@@ -74,6 +74,7 @@ export class WebSocketService {
     // ! On Message
     this.socket.addEventListener('message', (event) => {
       const data: ServerMessage = JSON.parse(event.data);
+      console.log(data);
 
       if (data.type === 'WELCOME') {
         this.client.set(data.payload);
